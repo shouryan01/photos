@@ -35,6 +35,7 @@ import IconLibrary from '@/components/icons/IconLibrary';
 import AppViewMenu from './AppViewMenu';
 import AppViewMenuCompact from './AppViewMenuCompact';
 import getHomeViewNavState from './getHomeViewNavState';
+import ThemeSwitcher from './ThemeSwitcher';
 
 export default function AppToolbar({
   className,
@@ -252,6 +253,7 @@ export default function AppToolbar({
           keyCommand: KEY_COMMANDS.search[1],
         }}}
       />
+      <ThemeSwitcher />
       {/* Show spinner if admin is suspected to be logged in */}
       {(isUserSignedInEager && !isUserSignedIn) &&
         <SwitcherItem

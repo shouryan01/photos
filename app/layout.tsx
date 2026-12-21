@@ -17,7 +17,6 @@ import ToasterWithThemes from '@/toast/ToasterWithThemes';
 import PhotoEscapeHandler from '@/photo/PhotoEscapeHandler';
 import { Metadata } from 'next/types';
 import Nav from '@/app/Nav';
-import Footer from '@/app/Footer';
 import CommandK from '@/cmdk/CommandK';
 import ShareModals from '@/share/ShareModals';
 import AdminUploadPanel from '@/admin/upload/AdminUploadPanel';
@@ -132,7 +131,6 @@ export default function RootLayout({
                 {children}
               </div>
             </main>
-            <Footer />
           </div>
           <CommandK />
           <Analytics debug={false} />

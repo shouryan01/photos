@@ -12,7 +12,7 @@ export default function PhotosExpressive({
   onLastPhotoVisible,
   revalidatePhoto,
   showStorageCheck,
-  indexOffset = 0,
+  indexOffset: _indexOffset = 0,
 }: {
   photos: Photo[]
   animate?: boolean
@@ -30,24 +30,20 @@ export default function PhotosExpressive({
       staggerDelay={0.15}
       distanceOffset={0}
       staggerOnFirstLoadOnly
-      items={photos.map((photo, index) => {
-        const absoluteIndex = indexOffset + index;
-        return (
-          <PhotoExpressive
-            key={photo.id}
-            photo={photo}
-            metaSide={absoluteIndex % 2 === 0 ? 'right' : 'left'}
-            priority={index <= 1}
-            prefetchRelatedLinks={prefetchFirstPhotoLinks && index === 0}
-            revalidatePhoto={revalidatePhoto}
-            shouldZoomOnFKeydown={false}
-            onVisible={index === photos.length - 1
-              ? onLastPhotoVisible
-              : undefined}
-            showStorageCheck={showStorageCheck}
-          />
-        );
-      })}
+      items={photos.map((photo, index) =>
+        <PhotoExpressive
+          key={photo.id}
+          photo={photo}
+          metaSide="right"
+          priority={index <= 1}
+          prefetchRelatedLinks={prefetchFirstPhotoLinks && index === 0}
+          revalidatePhoto={revalidatePhoto}
+          shouldZoomOnFKeydown={false}
+          onVisible={index === photos.length - 1
+            ? onLastPhotoVisible
+            : undefined}
+          showStorageCheck={showStorageCheck}
+        />)}
       itemKeys={photos.map(photo => photo.id)}
     />
   );
